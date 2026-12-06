@@ -1,0 +1,355 @@
+---
+import '@fontsource-variable/inter';
+import { Image } from 'astro:assets';
+import QRCode from 'qrcode';
+import { data, vcard } from '../data.ts';
+import { MAX_QUESTION } from '../lib/chat.ts';
+
+const images = import.meta.glob<ImageMetadata>('../assets/*.png', { eager: true, import: 'default' });
+const qr = await QRCode.toString(vcard, { type: 'svg', margin: 0 });
+
+const { contact: c, personal_data: me } = data;
+const city = me.current_location.split(',')[0];
+const tel = me.phone_number.replace(/[^+\d]/g, '');
+
+// "03 / 2024" and "present" become "2024 – now"
+const year = (s: string) => (s === 'present' ? 'now' : s.split('/').pop()!.trim());
+const years = (a: string, b: string) => (year(a) === year(b) ? year(a) : `${year(a)} – ${year(b)}`);
+
+const SHOWN = 4; // roles listed before "Earlier roles"
+// The four recommendations on the page, each cut to one sentence of the original.
+const quotes = [
+  ['Nathan Ansel', 'He consistently thought several steps ahead, iterating and designing system architectures that not only enhanced performance but also laid a robust foundation for the future scalability and success of our system.'],
+  ['Konstantinos Karatsevidis', 'Patrick has a good understanding of both business and engineering needs and is able to bridge the communication gap.'],
+  ['Arya', 'What sets him apart is his knack for thinking outside the box—his ability to come up with innovative ideas adds a refreshing twist to the team dynamic.'],
+  ['Alesandro Michael Ferdinand', 'Patrick understood the features really well and delivered mesmerizing results at the end of each sprint.'],
+].map(([name, text]) => ({ ...data.recommendations.find((r: any) => r.name === name), text }));
+
+const title = `${data.name} · ${data.title}`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{title}</title>
+    <meta name="description" content={data.tagline} />
+    <link rel="canonical" href={Astro.site} />
+    <link rel="icon" href="/favicon.svg" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={data.tagline} />
+    <meta property="og:url" content={Astro.site} />
+    <meta property="og:image" content={new URL('/og.png', Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <main class="grid">
+      <section class="c s8 profile">
+        <div class="who">
+          <img class="avatar" src={data.photo} alt={`Portrait of ${data.name}`} width="76" height="76" referrerpolicy="no-referrer" />
+          <div>
+            <h1>{data.name}</h1>
+            <p>{data.title} · {city}</p>
+          </div>
+        </div>
+        <p class="bio">{data.tagline}</p>
+        <div class="actions">
+          <a class="btn primary" href="/contact.vcf">Save contact</a>
+          <a class="btn" href={c.WhatsApp.link}>WhatsApp</a>
+          <a class="btn" href={c['E-Mail'].link}>Email</a>
+          <a class="btn" href={`tel:${tel}`}>Call</a>
+        </div>
+        <div class="chips">
+          {['LinkedIn', 'Telegram', 'GitHub', 'Instagram'].map((k) => <a href={c[k].link}>{k}</a>)}
+        </div>
+      </section>
+
+      <div class="s4 side">
+        <section class="c qrc">
+          <div class="qr" role="img" aria-label="QR code holding my contact details" set:html={qr} />
+          <p><b>Scan to save</b>Point a camera here to put my contact on another phone.</p>
+        </section>
+        <section class="c ask" id="ask">
+          <h2>Ask my AI</h2>
+          <div class="log" aria-live="polite"></div>
+          <form>
+            <input name="q" placeholder="Ask about my work" aria-label="Ask about my work" maxlength={MAX_QUESTION} required autocomplete="off" />
+            <button>Ask</button>
+          </form>
+          <div class="chips">
+            <button type="button">What does he do now?</button>
+            <button type="button">What is Authentyc?</button>
+          </div>
+          <p class="note">Answered by Google Gemini from my profile. It can be wrong.</p>
+        </section>
+      </div>
+
+      <h2 class="label">Products</h2>
+      {
+        data.products.map((p: any) => (
+          <article class="c s4 prod">
+            <Image src={images[`../assets/${p.image}`]} alt={p.image_alt} width={720} />
+            <div>
+              <span class:list={['pill', { build: !p.live }]}>{p.status}</span>
+              <h3>{p.name}</h3>
+              <p>{p.text}</p>
+              <a href={p.link}>{p.link_label} →</a>
+            </div>
+          </article>
+        ))
+      }
+
+      <h2 class="label">Engineering</h2>
+      <section class="c eng">
+        <div>
+          <h3>{data.engineering.title}</h3>
+          <p>{data.engineering.text}</p>
+        </div>
+        <div class="tiles">
+          {data.engineering.numbers.map(([n, what]: string[]) => <div><b>{n}</b><span>{what}</span></div>)}
+        </div>
+      </section>
+
+      <h2 class="label">Résumé</h2>
+      <div class="s7 stack" id="resume">
+       <section class="c">
+        <div class="head">
+          <h3>Experience</h3>
+          <a class="btn primary" href="/resume.pdf">Download PDF</a>
+        </div>
+        {
+          [data.experience.slice(0, SHOWN), data.experience.slice(SHOWN)].map((group, i) => {
+            const jobs = group.map((j: any) => (
+              <details class="job">
+                <summary>
+                  <span class="yr">{years(j.year_from, j.year_to)}</span>
+                  <span><b>{j.position}</b>{j.company} · {j.description}</span>
+                </summary>
+                <ul>{j.description_details.map((line: string) => <li>{line}</li>)}</ul>
+              </details>
+            ));
+            return i === 0 ? jobs : (
+              <details class="earlier">
+                <summary>{group.length} earlier roles</summary>
+                {jobs}
+              </details>
+            );
+          })
+        }
+       </section>
+        <section class="c facts">
+          <h3>Education</h3>
+          {
+            data.education.map((e: any) => (
+              <p><b>{e.degree}</b>{e.institute}, {e.location} · {years(e.year_from, e.year_to)}</p>
+            ))
+          }
+        </section>
+      </div>
+      <div class="s5 stack">
+        <section class="c facts">
+          <h3>Skills</h3>
+          {data.skill.map((s: any) => <p><b>{s.title}</b>{s.list.join(' · ')}</p>)}
+        </section>
+        <section class="c facts">
+          <h3>Languages</h3>
+          <p>{data.languages.join(' · ')}</p>
+        </section>
+      </div>
+      {
+        quotes.map((q) => (
+          <blockquote class="c s6 quote">
+            <p>“{q.text}”</p>
+            <footer><b>{q.name}</b>{q.role}</footer>
+          </blockquote>
+        ))
+      }
+
+      <h2 class="label">More work</h2>
+      {
+        data.more_work.map((w: any) => (
+          <a class="c s3 mini" href={w.link}><b>{w.name}</b><span>{w.text}</span></a>
+        ))
+      }
+
+      <p class="foot">{data.name} · {city} · <a href="https://github.com/ptrkhh/resume-v2">Source</a></p>
+    </main>
+
+    <script>
+      const ask = document.querySelector('#ask')!;
+      const log = ask.querySelector('.log')!;
+      const input = ask.querySelector('input')!;
+      const earlier: { role: string; text: string }[] = [];
+      const DOWN = 'The assistant is not available right now. Please message Patrick on WhatsApp or by email.';
+
+      const say = (who: string, text: string) => {
+        const p = document.createElement('p');
+        p.className = who;
+        p.textContent = text; // answers are shown as plain text, never as HTML
+        log.append(p);
+        log.scrollTop = log.scrollHeight;
+        return p;
+      };
+
+      async function send(q: string) {
+        say('you', q);
+        const p = say('ai', '…');
+        input.disabled = true;
+        try {
+          const r = await fetch('/api/chat', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ messages: [...earlier.slice(-6), { role: 'user', text: q }] }),
+          });
+          const { answer } = await r.json();
+          p.textContent = answer || DOWN;
+          if (r.ok) earlier.push({ role: 'user', text: q }, { role: 'model', text: answer });
+        } catch {
+          p.textContent = DOWN;
+        }
+        log.scrollTop = log.scrollHeight;
+        input.disabled = false;
+      }
+
+      ask.querySelector('form')!.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const q = input.value.trim();
+        input.value = '';
+        if (q) send(q);
+      });
+      ask.querySelectorAll<HTMLButtonElement>('.chips button').forEach((b) =>
+        b.addEventListener('click', () => !input.disabled && send(b.textContent!)),
+      );
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --bg: #eceef1; --card: #fff; --ink: #0f1215; --muted: #5f6877; --line: #e6e8ec; --soft: #f2f4f6; --accent: #d63d17;
+    --shadow: 0 1px 2px rgb(15 18 21 / 0.04), 0 16px 32px -22px rgb(15 18 21 / 0.22);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0c0e10; --card: #17191d; --ink: #f1f3f5; --muted: #9aa3ae; --line: #272b31; --soft: #22262b; --accent: #ff7a50;
+      --shadow: none;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--ink); font: 400 16px/1.5 'Inter Variable', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .grid { max-width: 1120px; margin: 0 auto; padding: 16px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+  .grid > * { grid-column: span 12; }
+  .c { background: var(--card); border-radius: 28px; padding: 24px; box-shadow: var(--shadow); }
+  .label { font-size: 13px; font-weight: 600; color: var(--muted); padding: 20px 8px 0; letter-spacing: 0; }
+  h1 { font-weight: 600; font-size: clamp(28px, 4vw, 40px); line-height: 1.05; letter-spacing: -0.03em; }
+  h2, h3 { font-weight: 600; font-size: 22px; line-height: 1.2; letter-spacing: -0.02em; }
+
+  .who { display: flex; gap: 16px; align-items: center; }
+  .avatar { flex: none; border-radius: 50%; background: var(--soft); object-fit: cover; }
+  .who p { color: var(--muted); margin-top: 4px; }
+  .bio { margin: 18px 0 20px; font-size: 17px; max-width: 32em; }
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .btn { text-align: center; padding: 13px 16px; border-radius: 99px; background: var(--soft); font-weight: 500; font-size: 15px; }
+  .btn.primary { background: var(--ink); color: var(--card); }
+  .btn:hover { background: var(--accent); color: #fff; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .chips > * { border: 1px solid var(--line); border-radius: 99px; padding: 6px 12px; font: inherit; font-size: 14px; color: var(--muted); background: none; cursor: pointer; }
+  .chips > *:hover { color: var(--ink); border-color: var(--muted); }
+
+  .qrc { display: flex; gap: 18px; align-items: center; }
+  .qr { flex: none; width: 104px; height: 104px; padding: 6px; border-radius: 10px; background: #fff; }
+  .qr svg { display: block; width: 100%; height: 100%; }
+  .qrc p { color: var(--muted); font-size: 14px; }
+  .qrc b { display: block; color: var(--ink); font-size: 16px; font-weight: 600; margin-bottom: 2px; }
+
+  .log { max-height: 320px; overflow-y: auto; }
+  .log p { margin-top: 12px; font-size: 15px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .log .you { color: var(--muted); }
+  .note { font-size: 12px; color: var(--muted); margin-top: 12px; }
+  .ask form { display: flex; gap: 8px; background: var(--soft); border-radius: 99px; padding: 6px 6px 6px 20px; margin-top: 14px; }
+  .ask input { flex: 1; min-width: 0; border: 0; background: none; outline: 0; font: inherit; color: var(--ink); }
+  .ask form:focus-within { outline: 2px solid var(--accent); }
+  .ask form button { border: 0; border-radius: 99px; background: var(--ink); color: var(--card); font: inherit; font-weight: 500; font-size: 14px; padding: 10px 18px; cursor: pointer; }
+
+  .prod { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+  .prod img { width: 100%; height: auto; aspect-ratio: 16/10; object-fit: cover; object-position: top left; border-bottom: 1px solid var(--line); display: block; }
+  .prod div { padding: 18px 22px 22px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .prod p { color: var(--muted); font-size: 15px; }
+  .prod a { margin-top: auto; padding-top: 8px; font-weight: 500; font-size: 15px; }
+  .prod a:hover, .foot a:hover { color: var(--accent); }
+  .pill { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: 99px; background: var(--soft); }
+  .pill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #19a974; }
+  .pill.build::before { background: #e6a100; }
+
+  /* The one inverted card: dark on a light page, light on a dark page. */
+  .eng { background: var(--ink); color: var(--card); display: grid; gap: 24px; box-shadow: none; }
+  .eng h3 { font-size: clamp(24px, 3vw, 32px); }
+  .eng p, .tiles span { color: color-mix(in srgb, var(--card) 68%, var(--ink)); }
+  .eng p { margin-top: 10px; max-width: 30em; }
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tiles div { background: color-mix(in srgb, var(--card) 8%, transparent); border-radius: 20px; padding: 16px 18px; }
+  .tiles b { display: block; font-weight: 600; font-size: 28px; line-height: 1.1; letter-spacing: -0.03em; }
+  .tiles span { font-size: 13px; }
+
+  .head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; }
+  .head .btn { padding: 9px 16px; font-size: 14px; }
+  summary { cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  .job { border-top: 1px solid var(--line); }
+  .job summary { display: flex; gap: 14px; padding: 14px 0; font-size: 14px; color: var(--muted); }
+  .job .yr { flex: none; width: 86px; font-size: 13px; padding-top: 2px; }
+  .job b { display: block; font-weight: 600; font-size: 16px; color: var(--ink); }
+  .job summary:hover b, .job[open] b { color: var(--accent); }
+  .job ul { margin: 0 0 16px 100px; padding-left: 16px; font-size: 14px; color: var(--muted); display: grid; gap: 6px; }
+  .earlier { border-top: 1px solid var(--line); }
+  .earlier > summary { padding: 14px 0 2px; font-weight: 500; font-size: 15px; }
+  .earlier > summary::after { content: ' +'; color: var(--muted); }
+  .earlier[open] > summary { padding-bottom: 14px; }
+  .earlier[open] > summary::after { content: ' −'; }
+  .facts { display: grid; gap: 12px; }
+  .facts p { font-size: 14px; color: var(--muted); }
+  .facts b { display: block; font-weight: 600; font-size: 15px; color: var(--ink); }
+  .quote { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+  .quote p { font-size: 17px; line-height: 1.45; }
+  .quote footer { font-size: 14px; color: var(--muted); }
+  .quote footer b { color: var(--ink); font-weight: 600; display: block; }
+  .side, .stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-content: start; }
+  .mini { transition: transform 0.15s; }
+  .mini:hover { transform: translateY(-2px); }
+  .mini b { font-weight: 600; display: block; margin-bottom: 4px; }
+  .mini span { font-size: 14px; color: var(--muted); }
+  .foot { text-align: center; color: var(--muted); font-size: 13px; padding: 8px 0 28px; }
+  .foot a { text-decoration: underline; }
+
+  @media (max-width: 599px) {
+    .job ul { margin-left: 0; }
+  }
+  @media (min-width: 600px) {
+    .s3, .s6 { grid-column: span 6; }
+  }
+  @media (min-width: 900px) {
+    .grid { padding: 28px 24px; gap: 20px; }
+    .c { padding: 28px; }
+    .prod { padding: 0; }
+    .s8 { grid-column: span 8; }
+    .s7 { grid-column: span 7; }
+    .s5 { grid-column: span 5; }
+    .s4 { grid-column: span 4; }
+    .s3 { grid-column: span 3; }
+    .actions { grid-template-columns: repeat(4, 1fr); }
+    .side, .stack { gap: 20px; }
+    .profile { display: flex; flex-direction: column; }
+    .profile .actions { margin-top: auto; }
+    .eng { grid-template-columns: 5fr 6fr; align-items: center; gap: 40px; }
+    .tiles { grid-template-columns: repeat(4, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mini { transition: none; }
+  }
+</style>

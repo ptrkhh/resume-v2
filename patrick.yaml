@@ -1,0 +1,402 @@
+name: Patrick Hermawan
+title: AI/ML Engineering Lead
+summary: AI/ML engineering leader with 7+ years across machine learning, backend, and cloud, currently leading an 8-person team across architecture, delivery, and client engagement. Ships a sub-second speech-to-speech avatar using a live LLM, RAG, and lip-synced video; earlier work includes production ML services for a 700M+ conversation platform and Java/Go backend platforms.
+tagline: I lead an eight-person AI team and build products of my own. Seven years across machine learning, backend and cloud.
+photo: https://avatars.githubusercontent.com/u/46017850?s=160&v=4
+
+# Shown as cards on the page, in this order. `image` is a file name in src/assets.
+products:
+  - name: Authentyc
+    status: Early access open
+    live: true
+    text: Small employers abroad hire Indonesian remote workers whose skills are proven by a real work test.
+    link: https://authentyc.ai
+    link_label: authentyc.ai
+    image: authentyc.png
+    image_alt: Authentyc landing page
+  - name: Freejek
+    status: Not launched yet
+    live: false
+    text: Ride-hailing with zero commission. A non-profit where the whole fare goes to the driver.
+    link: https://freejek.org
+    link_label: freejek.org
+    image: freejek.png
+    image_alt: Freejek ride booking screen
+  - name: RC Dashboard
+    status: Released
+    live: true
+    text: Start, chat with and resume Claude Code, Codex and OpenCode sessions from your phone.
+    link: https://github.com/ptrkhh/rc-dashboard
+    link_label: GitHub
+    image: rc-dashboard.png
+    image_alt: RC Dashboard on a desktop and a phone
+
+# Résumé-level only: no client names, no internals.
+engineering:
+  title: A talking avatar that answers in under a second
+  text: "At Digital Place Vision I lead the team behind it: a live language model, company knowledge and lip-synced video in one conversation."
+  numbers:
+    - ["<1 s", "voice to answer"]
+    - ["8", "engineers"]
+    - ["3,500+", "stores routed"]
+    - ["$500K+", "AI projects"]
+
+more_work:
+  - name: kiosk-browser
+    text: A locked-down, single-URL browser for unattended displays, in Rust and Tauri 2.
+    link: https://github.com/ptrkhh/kiosk-browser
+  - name: WebWrap
+    text: Turns a website into a self-contained Windows or Android app. Work in progress.
+    link: https://github.com/ptrkhh/tauri-generator
+  - name: opencode-gemini-web
+    text: Use a signed-in Gemini web account's models from OpenCode through a local adapter.
+    link: https://github.com/ptrkhh/opencode-gemini-web
+  - name: opencode-subagent
+    text: Hand subtasks from Claude Code, Codex or any agent to an OpenCode worker on a cheaper model.
+    link: https://github.com/ptrkhh/opencode-subagent
+  - name: Axis contributions
+    text: Pull requests to the Axis Git GUI, among them Android support through a Git agent in Termux.
+    link: https://github.com/Choochmeque/Axis/pulls?q=is%3Apr+author%3Aptrkhh
+  - name: Car tablet dock
+    text: A parametric dashboard dock for an 11-inch tablet, in OpenSCAD.
+    link: https://github.com/ptrkhh/parametric-car-tablet-dock
+  - name: XCover 7 charger
+    text: A 3D-printable desktop charger for the Galaxy XCover 7 battery.
+    link: https://github.com/ptrkhh/xc7kodok
+  - name: ai-in-123
+    text: A zero-code machine-learning classifier with a desktop GUI (scikit-learn, Tkinter).
+    link: https://gitlab.com/patrick.hermawan/ai-in-123
+  - name: buildmeapc
+    text: A PC hardware recommender built with TensorFlow and the Reddit API.
+    link: https://gitlab.com/patrick.hermawan/buildmeapc
+  - name: wheelsaroundme
+    text: A fuel consumption prediction model in PyTorch and Polars.
+    link: https://github.com/ptrkhh/wheelsaroundme
+  - name: The Streamlit résumé
+    text: The previous version of this site, a conversational résumé with Gemini.
+    link: https://github.com/ptrkhh/resume
+
+education:
+  - institute: Rhine-Waal University of Applied Sciences
+    location: Kleve, Germany
+    degree: Bachelor of Science in Mechatronic Engineering
+    year_from: 09 / 2014
+    year_to: 09 / 2018
+    description: Interdisciplinary mechatronics degree combining software, electronics, and mechanical engineering.
+    description_details:
+      - "Specialized in: Advanced 3D CAD Design, Object-Oriented Programming, Mobile Systems, Automotive Technology"
+      - "Academic Excellence: GPA 3.4/4.0 (Grade 1.9 German system) - Above Average Performance"
+      - "Capstone Project: Autonomous Field Robot - Led sensor integration, control systems, and software development"
+      - "Teaching Assistant: Mathematics tutor for 50+ Bachelor and Master's students under Prof. Achim Kehrein"
+      - "Formula Student Team Member: Contributed to competitive racing vehicle development and testing"
+
+experience:
+  - company: Digital Place Vision Pte Ltd
+    location: Jakarta, Indonesia
+    position: AI Team Lead & R&D Engineer
+    year_from: 03 / 2024
+    year_to: present
+    description: Lead an AI R&D team delivering $500K+ in enterprise AI projects
+    description_details:
+      - "Shipped a sub-second speech-to-speech avatar with live LLM, RAG, and lip-synced video"
+      - "Shipped integration of agentic tool calling using Gemini Live on Vertex AI"
+      - "Selected managed Gemini Live over a self-hosted LoRA-tuned STT+LLM+RAG+TTS chain after evaluating both"
+      - "Lead an 8-person AI R&D team across two time zones, owning architecture, delivery, and client engagement"
+      - "Design and own a routing layer serving 3,500+ stores, deployed on GCP with Docker and Kubernetes"
+
+  - company: Redigan
+    location: Jakarta, Indonesia
+    position: Co-Founder & Backend Engineer
+    year_from: 12 / 2021
+    year_to: 12 / 2023
+    description: Co-founded an e-commerce platform and built its backend from MVP to production
+    description_details:
+      - "Built Redigan's backend from MVP to production in Java/Spring Boot and Go/Gin with GitHub Actions CI/CD"
+      - "Halved AWS infrastructure costs with zero downtime by consolidating S3, EC2, and RDS"
+      - "Integrated payment, logistics, and OCR vendors (BCA Bank, Shipper, AWS Textract)"
+      - "Shipped a ChatGPT-powered product recommendation system"
+
+  - company: Kata.ai
+    location: Jakarta, Indonesia
+    position: Machine Learning Engineer
+    year_from: 04 / 2019
+    year_to: 10 / 2021
+    description: Built production NLP services for Indonesia's leading conversational-AI platform
+    description_details:
+      - "Built ML services processing every inbound message on a 700M+ conversation platform; evaluated and tuned models using python-crfsuite, scikit-learn, TensorFlow, and PyTorch"
+      - "Developed the Java IM gateway connecting Telegram and other channels via Kafka and S3"
+      - "Ran the RabbitMQ + Apache Avro layer carrying roughly two events per inbound message"
+      - "Deployed with Docker and Kubernetes on GCP; maintained 3 Go and Node.js microservices"
+
+  - company: Predictnow.ai
+    location: Ontario, Canada (Remote)
+    position: Machine Learning Engineer
+    year_from: 09 / 2020
+    year_to: 12 / 2020
+    description: Turned an ML prototype into a production prediction service
+    description_details:
+      - "Built the Flask ML API serving the platform's daily predictions"
+      - "Added LightGBM and SHAP explainability to the prediction service"
+      - "Scaled inference horizontally with Ray.io — near-flat latency from 1 to 10 concurrent users"
+      - "Instrumented the prediction service with Honeycomb.io and published its Python client on PyPI"
+
+  - company: MIA3 GmbH
+    location: Gütersloh, Germany
+    position: Full-Stack Web Developer
+    year_from: 05 / 2018
+    year_to: 10 / 2018
+    description: Delivered responsive web application for multi-device deployment with comprehensive testing framework
+    description_details:
+      - "Frontend Development: Created responsive iPad-optimized interface using JavaScript, Vue.js, and modern CSS"
+      - "Backend Architecture: Built robust server-side application using PHP/Symfony framework with RESTful APIs"
+      - "Quality Assurance: Implemented comprehensive testing suite using Codeception and Selenium for automated testing"
+      - "Client Collaboration: Successfully delivered 15+ feature requests and resolved 25+ bug reports for enterprise client"
+      - "Cross-Platform Compatibility: Ensured seamless user experience across iPad, tablet, and desktop devices"
+
+  - company: Eve-Tech Oy
+    location: Helsinki, Finland (Remote)
+    position: Hardware Engineering Intern
+    year_from: 11 / 2017
+    year_to: 03 / 2018
+    description: Designed innovative motorized tablet docking station, earning perfect academic score (4.0 GPA)
+    description_details:
+      - "Academic Excellence: Achieved perfect grade (1.0 German system / 4.0 GPA) for Bachelor's thesis project"
+      - "Mechanical Design: Created detailed 3D models and technical drawings using SolidWorks and ANSYS CAD software"
+      - "Electronics Engineering: Designed custom PCB circuits using KiCAD for motor control and power management"
+      - "Embedded Programming: Developed Arduino-based control system with precise positioning algorithms"
+      - "Manufacturing Optimization: Reduced production costs by 30% through design-for-manufacturing (FMEA, Design-To-Cost)"
+      - "User Experience Design: Applied ergonomic principles to create intuitive, user-friendly product interface"
+
+  - company: Dematic
+    location: Gütersloh, Germany
+    position: Software Engineer
+    year_from: 03 / 2017
+    year_to: 08 / 2017
+    description: Developed FEP (Facility Emulation Platform) software to emulate warehouse facilities
+    description_details:
+      - "Simulation Development: Built warehouse-facility emulation software in C# and Unity 3D, debugged and tested in Visual Studio"
+      - "Solution Design: Proposed design solutions and authored technical documentation"
+      - "Process: Git version control with Agile / JIRA software development workflow"
+
+  - company: Rhine-Waal University
+    location: Kleve, Germany
+    position: Student Assistant
+    year_from: 09 / 2015
+    year_to: 02 / 2017
+    description: Teaching assistant to Prof. Achim Kehrein for "Introductory Mathematics" and "Applied Mathematics"
+    description_details:
+      - "Grading & Feedback: Examined student assignments, gave feedback, and ran plagiarism checks"
+      - "Administration: Recorded and published scores on the Moodle platform"
+
+  - company: Korgel Maschinenbau
+    location: Kleve, Germany
+    position: Metalworking Intern
+    year_from: 05 / 2016
+    year_to: 05 / 2016
+    description: Hands-on metalworking internship
+    description_details:
+      - "Machining: Milling machine, metal lathe, drilling, tapping and dies"
+
+  - company: Theodor-Brauer-Haus
+    location: Kleve, Germany
+    position: Technical Intern
+    year_from: 06 / 2014
+    year_to: 07 / 2014
+    description: Multi-disciplinary technical internship across metalwork, electronics, and logistics
+    description_details:
+      - "Metalwork: Milling, lathe, drilling, tap and dies, hydraulic and pneumatic pumps"
+      - "Electronics: Soldering; worked with LEDs, diodes, and resistors"
+      - "Logistics: Pallet handling, packaging, and forklift operation"
+
+skill:
+  - icon: 🧠
+    title: Generative AI & Machine Learning
+    list:
+      - LLM & RAG systems (LangChain, Gemini)
+      - Model evaluation & fine-tuning (PyTorch, TensorFlow, LoRA, Unsloth)
+      - Speech AI — STT, TTS, voice cloning & talking avatars (MuseTalk)
+      - Classical ML & explainability (scikit-learn, LightGBM, SHAP)
+      - MLOps, model deployment & GPU inference optimization (torch.compile)
+
+  - icon: 💻
+    title: Software Engineering
+    list:
+      - Python
+      - Go
+      - Java & Spring Boot
+      - FastAPI & Flask
+      - PostgreSQL & Redis
+      - Kafka & RabbitMQ
+      - REST & WebSocket APIs
+      - Protocol Buffers
+
+  - icon: ☁️
+    title: Cloud & DevOps
+    list:
+      - Google Cloud Platform (Cloud Run, GKE)
+      - AWS (S3, EC2, RDS, OpenSearch)
+      - Docker & Kubernetes
+      - CI/CD (GitHub Actions)
+      - Monitoring & observability
+
+project:
+  "Enterprise AI Platform: Zero-code ML classifier with intuitive GUI (scikit-learn + Tkinter)": "https://gitlab.com/patrick.hermawan/ai-in-123"
+  "Smart PC Builder: Hardware recommendation system (TensorFlow + Reddit API)": "https://gitlab.com/patrick.hermawan/buildmeapc"
+  "Automotive Analytics: Fuel consumption prediction model (PyTorch + Polars)": "https://github.com/ptrkhh/wheelsaroundme"
+  "Interactive AI Resume: Conversational resume with LLM integration (Streamlit + Google Gemini)": "https://github.com/ptrkhh/resume"
+
+contact:
+  LinkedIn:
+    icon: 💼
+    link: https://www.linkedin.com/in/patrick-hermawan
+  E-Mail:
+    icon: 📫
+    link: mailto:patrick.hermawan@outlook.com
+  WhatsApp:
+    icon: 🟢
+    link: https://wa.me/6288210018888
+  Telegram:
+    icon: 🔵
+    link: https://t.me/+6288210018888
+  GitHub:
+    icon: 🐙
+    link: https://www.github.com/ptrkhh
+  Instagram:
+    icon: 📷
+    link: https://www.instagram.com/patrick.hermawan
+
+languages:
+  - Bahasa Indonesia (Native)
+  - English (Fluent)
+  - German (Professional)
+
+recommendations:
+  - name: Nathan Ansel
+    role: "Data Scientist & AI Engineer | ASEAN Undergraduate Scholar"
+    text: >-
+      Patrick demonstrated exceptional leadership as he spearheaded a generative AI
+      project to develop an advanced chatbot with both speech-to-speech and
+      text-to-text conversational capabilities. Having worked closely with him, I was
+      consistently inspired by his strongly-driven passion for work, creative
+      problem-solving abilities, and concurrently a well-timed sense of humor.
+
+      What stood out most to me was Patrick's visionary approach to the project. He
+      consistently thought several steps ahead, iterating and designing system
+      architectures that not only enhanced performance but also laid a robust
+      foundation for the future scalability and success of our system.
+
+      Patrick is not just a leader with technical expertise; he is also a
+      collaborative team player who inspires trust, encourages growth, and brings out
+      the best in those around him.
+  - name: Konstantinos Karatsevidis
+    role: "Co-Founder & CEO at Eve-Tech"
+    text: >-
+      Worked with Patrick on a project together. He is an outstanding critical thinker
+      with good follow-up skills and a great ability to deliver high-quality results.
+      Patrick has a good understanding of both business and engineering needs and is
+      able to bridge the communication gap. I want to work more with Patrick in the
+      future on projects involving complex mechanical designs.
+  - name: Lusiono
+    role: "Product Enthusiast"
+    text: >-
+      Patrick is one of the best individuals I have encountered in my work. A person
+      who is curious and thinks outside the box. He possesses exceptional skills in
+      backend development and data. Collaborating with others, his joy and
+      friendliness greatly enhance the team's dynamics and contribute to an overall
+      sense of joy.
+  - name: Aliansyah Firdaus
+    role: "Frontend Developer | Software Developer"
+    text: >-
+      As a talented backend developer, he has exceptional technical skills and a
+      passion for technology that makes him excel in his role. He's also a friendly
+      and approachable person who welcomes everyone as a friend. He would be a
+      valuable addition to any team or organization.
+  - name: Alesandro Michael Ferdinand
+    role: "Frontend Engineer at Rukita"
+    text: >-
+      "Passionate yet chill engineer" might be the best headline that I can give for
+      Patrick. We worked together for around half a year, developing more than 5
+      challenging features with high complexity. I was entrusted with developing the
+      Frontend side, while Patrick tackled the business complexity on the Backend side
+      for these features. Patrick understood the features really well and delivered
+      mesmerizing results at the end of each sprint. One of the most meaningful things
+      that I learned from Patrick was to approach our work in an enjoyable way and to
+      take a deep breath when things are at their peak. Patrick is one of a kind, so
+      do not miss the chance to have him as your Nakama!
+  - name: Fahri Alfan
+    role: "SQA Engineer"
+    text: >-
+      I was working with Patrick while he was assigned as Senior Backend Engineer
+      (Golang). He is able to do attitude and good personality. A nice senior that
+      help troubleshoot a bug and much more. It was nice working with him.
+  - name: Bagas Tri Wibowo
+    role: "Backend Engineer at CFX Indonesia | Golang, JavaScript"
+    text: >-
+      Patrick has a very unique character that most people don't have. You can expect
+      that Patrick will always have a unique solution to every problem. In addition,
+      Patrick has a willingness to learn and a high level of curiosity.
+  - name: Arya
+    role: "CTO at Redikru"
+    text: >-
+      I had the pleasure of collaborating with Patrick for more than a year. Patrick's
+      curiosity and fun-loving spirit make him a gem to work with. What sets him apart
+      is his knack for thinking outside the box—his ability to come up with innovative
+      ideas adds a refreshing twist to the team dynamic. He would be a great addition
+      to any team.
+  - name: Ansari Milah Ibrahim
+    role: "Technical Lead, Golang & Java"
+    text: >-
+      I work with Patrick in the same team. He is curious, smart and always brings joy
+      in the team. He is such a great person to work with — someone who can help you
+      with your work and be a friend outside of work, just like what he did when he
+      helped me in my first month working in Redigan.
+  - name: Elvis Ajah
+    role: "Electrical & Electronics Engineering"
+    text: >-
+      One of those rare, talented and well-organised mates. I can't forget the Mobile
+      Information and Devices lab you and I did together — your report on battery max
+      power tracking was outstanding. A very fun-filled guy, yet focused and
+      determined, and up to date with most technological innovations.
+  - name: Stephen Kurniawan
+    role: "Machine Learning Engineer | AI & LLM Specialist | RAG Expert"
+    text: >-
+      I met Patrick when we were students at a university in Germany. He is obsessed
+      with technology, especially consumer gadgets and automobiles. He consumes every
+      news regarding the latest electronics and the know-how regularly. During our
+      project together, he was a terrific partner and able to learn a new skill set in
+      such a short time. I'm proud to reference him directly should it be needed.
+  - name: Ammar Hassan
+    role: "Project Engineer at Calanbau"
+    text: >-
+      Enjoyed working with Patrick during the development of the Driving Simulator
+      project at university.
+  - name: Miltos Stavridis
+    role: "Partner & Board Member | HubSpot Diamond Partner"
+    text: >-
+      Patrick is an exceptional hardware specialist. He assisted me and my team in
+      buying and maintaining appropriate hardware components which were very pricey as
+      well as important due to their functionality. He is really a
+      Tech-Software-Hardware Guru! I can recommend him for any hardware-related topics.
+
+birthplace: Jakarta, Indonesia
+
+personal_data:
+  current_location: Jakarta, Indonesia
+  phone_number: "+62-882-1001-8888"
+  email: "patrick.hermawan@outlook.com"
+  interests_hobbies:
+    - Artificial Intelligence & Machine Learning
+    - Automotive Technology & EVs
+    - Emerging Technologies
+    - Tech Innovation & Startups
+    - Psychology & Human Behavior
+    - Hardware Engineering
+    - Open Source Contributions
+    - Tech Community Building
+    - Sustainable Technology
+    - Digital Transformation
+  unique_skills:
+    - "Automotive expertise: Can identify car models by dashboard design"
+    - "Cross-cultural communication: Fluent in 3 languages"
+    - "Rapid prototyping: From concept to MVP in record time"
+    - "Author of 'The Promptnicles', a daily LinkedIn series on AI, prompting, and engineering life (4K+ followers)"
