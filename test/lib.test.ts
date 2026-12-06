@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { load } from 'js-yaml';
 import { vcard } from '../src/lib/vcard.ts';
-import { allow, parseMessages, systemPrompt } from '../src/lib/chat.ts';
+import { allow, ask, parseMessages, systemPrompt, toInput } from '../src/lib/chat.ts';
 
 const data = load(readFileSync(new URL('../patrick.yaml', import.meta.url), 'utf8')) as any;
 
@@ -51,4 +51,42 @@ test('the chat is told about work and products, and not about anything private',
   assert.ok(prompt.includes('Kata.ai'));
   assert.ok(!prompt.includes('1995'));
   assert.ok(!prompt.includes('W124'));
+});
+
+test('ask sends one question to Gemini and reads the answer out of the steps', async () => {
+  const real = globalThis.fetch;
+  let sent: any;
+  try {
+    // The reply has the shape shown in Google's docs: a thought step, then the answer.
+    globalThis.fetch = (async (url: string, init: any) => {
+      sent = { url, headers: init.headers, body: JSON.parse(init.body) };
+      return Response.json({
+        status: 'completed',
+        steps: [
+          { type: 'thought', signature: 'x', summary: [{ type: 'text', text: 'thinking' }] },
+          { type: 'model_output', content: [{ type: 'text', text: 'He leads ' }, { type: 'text', text: 'an AI team.' }] },
+        ],
+      });
+    }) as any;
+    const answer = await ask('k', 'RULES', [
+      { role: 'user', text: 'Who is he?' },
+      { role: 'model', text: 'An engineer.' },
+      { role: 'user', text: 'What now?' },
+    ]);
+    assert.equal(answer, 'He leads an AI team.');
+    assert.equal(sent.url, 'https://generativelanguage.googleapis.com/v1beta/interactions');
+    assert.equal(sent.headers['x-goog-api-key'], 'k');
+    assert.equal(sent.body.system_instruction, 'RULES');
+    assert.equal(sent.body.store, false);
+    assert.equal(sent.body.generation_config.max_output_tokens, 500);
+    assert.equal(sent.body.input, 'Earlier in this conversation:\nVisitor: Who is he?\nAssistant: An engineer.\n\nThe visitor now asks: What now?');
+    assert.equal(toInput([{ role: 'user', text: 'Hi' }]), 'Hi');
+
+    globalThis.fetch = (async () => Response.json({ error: 'no' }, { status: 429 })) as any;
+    await assert.rejects(ask('k', 'RULES', [{ role: 'user', text: 'Hi' }]), /Gemini 429/);
+    globalThis.fetch = (async () => Response.json({ status: 'incomplete', steps: [] })) as any;
+    await assert.rejects(ask('k', 'RULES', [{ role: 'user', text: 'Hi' }]), /no text/);
+  } finally {
+    globalThis.fetch = real;
+  }
 });
