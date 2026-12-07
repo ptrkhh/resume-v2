@@ -54,6 +54,9 @@ more_work:
   - name: opencode-subagent
     text: Hand subtasks from Claude Code, Codex or any agent to an OpenCode worker on a cheaper model.
     link: https://github.com/ptrkhh/opencode-subagent
+  - name: OpenIDEA contribution
+    text: A pull request that builds the OpenIDEA IDE for Android and opens projects in Termux on the same phone.
+    link: https://github.com/l0ng-ai/openidea/pull/1253
   - name: Axis contributions
     text: Pull requests to the Axis Git GUI, among them Android support through a Git agent in Termux.
     link: https://github.com/Choochmeque/Axis/pulls?q=is%3Apr+author%3Aptrkhh

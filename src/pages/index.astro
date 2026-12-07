@@ -99,8 +99,7 @@ const title = `${data.name} · ${data.title}`;
       </section>
 
       <h2 class="label">Résumé</h2>
-      <div class="s7 stack" id="resume">
-       <section class="c">
+      <section class="c s7" id="resume">
         <div class="head">
           <h3>Experience</h3>
           <a class="btn primary" href="/resume.pdf">Download PDF</a>
@@ -124,26 +123,15 @@ const title = `${data.name} · ${data.title}`;
             );
           })
         }
-       </section>
-        <section class="c facts">
-          <h3>Education</h3>
-          {
-            data.education.map((e: any) => (
-              <p><b>{e.degree}</b>{e.institute}, {e.location} · {years(e.year_from, e.year_to)}</p>
-            ))
-          }
-        </section>
-      </div>
-      <div class="s5 stack">
-        <section class="c facts">
-          <h3>Skills</h3>
-          {data.skill.map((s: any) => <p><b>{s.title}</b>{s.list.join(' · ')}</p>)}
-        </section>
-        <section class="c facts">
-          <h3>Languages</h3>
-          <p>{data.languages.join(' · ')}</p>
-        </section>
-      </div>
+      </section>
+      <section class="c s5 facts">
+        <h3>Education</h3>
+        {
+          data.education.map((e: any) => (
+            <p><b>{e.degree}</b>{e.institute}, {e.location} · {years(e.year_from, e.year_to)}</p>
+          ))
+        }
+      </section>
       {
         quotes.map((q) => (
           <blockquote class="c s6 quote">
@@ -343,14 +331,13 @@ const title = `${data.name} · ${data.title}`;
   .earlier > summary::after { content: ' +'; color: var(--muted); }
   .earlier[open] > summary { padding-bottom: 14px; }
   .earlier[open] > summary::after { content: ' −'; }
-  .facts { display: grid; gap: 12px; }
+  .facts { display: grid; gap: 12px; align-self: start; }
   .facts p { font-size: 14px; color: var(--muted); }
   .facts b { display: block; font-weight: 600; font-size: 15px; color: var(--ink); }
   .quote { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
   .quote p { font-size: 17px; line-height: 1.45; }
   .quote footer { font-size: 14px; color: var(--muted); }
   .quote footer b { color: var(--ink); font-weight: 600; display: block; }
-  .stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-content: start; }
   .mini { transition: transform 0.15s; }
   .mini:hover { transform: translateY(-2px); }
   .mini b { font-weight: 600; display: block; margin-bottom: 4px; }
@@ -377,7 +364,6 @@ const title = `${data.name} · ${data.title}`;
     .s4 { grid-column: span 4; }
     .s3 { grid-column: span 3; }
     .actions { grid-template-columns: repeat(4, 1fr); }
-    .stack { gap: 20px; }
     .qrc { flex-direction: column; justify-content: center; text-align: center; }
     .qr { width: 168px; height: 168px; }
     .profile { display: flex; flex-direction: column; }
