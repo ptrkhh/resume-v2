@@ -67,25 +67,10 @@ const title = `${data.name} · ${data.title}`;
         </div>
       </section>
 
-      <div class="s4 side">
-        <section class="c qrc">
-          <div class="qr" role="img" aria-label="QR code holding my contact details" set:html={qr} />
-          <p><b>Scan to save</b>Point a camera here to put my contact on another phone.</p>
-        </section>
-        <section class="c ask" id="ask">
-          <h2>Ask my AI</h2>
-          <div class="log" aria-live="polite"></div>
-          <form>
-            <input name="q" placeholder="Ask about my work" aria-label="Ask about my work" maxlength={MAX_QUESTION} required autocomplete="off" />
-            <button>Ask</button>
-          </form>
-          <div class="chips">
-            <button type="button">What does he do now?</button>
-            <button type="button">What is Authentyc?</button>
-          </div>
-          <p class="note">Answered by Google Gemini from my profile. It can be wrong.</p>
-        </section>
-      </div>
+      <section class="c s4 qrc">
+        <div class="qr" role="img" aria-label="QR code holding my contact details" set:html={qr} />
+        <p><b>Scan to save</b>Point a camera here to put my contact on another phone.</p>
+      </section>
 
       <h2 class="label">Products</h2>
       {
@@ -178,10 +163,44 @@ const title = `${data.name} · ${data.title}`;
       <p class="foot">{data.name} · {city} · <a href="https://github.com/ptrkhh/resume-v2">Source</a></p>
     </main>
 
+    <button class="launcher" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" /></svg>
+      Ask my AI
+    </button>
+    <section class="ask" id="ask" role="dialog" aria-labelledby="ask-title" tabindex="-1" hidden>
+      <header>
+        <h2 id="ask-title">Ask my AI</h2>
+        <button class="x" aria-label="Close">×</button>
+      </header>
+      <div class="log" aria-live="polite"></div>
+      <div class="chips">
+        <button type="button">What does he do now?</button>
+        <button type="button">What is Authentyc?</button>
+      </div>
+      <form>
+        <input name="q" placeholder="Ask about my work" aria-label="Ask about my work" maxlength={MAX_QUESTION} required autocomplete="off" />
+        <button>Ask</button>
+      </form>
+      <p class="note">Answered by Google Gemini from my profile. It can be wrong.</p>
+    </section>
+
     <script>
-      const ask = document.querySelector('#ask')!;
+      const ask = document.querySelector<HTMLElement>('#ask')!;
+      const launcher = document.querySelector<HTMLButtonElement>('.launcher')!;
       const log = ask.querySelector('.log')!;
       const input = ask.querySelector('input')!;
+
+      // The panel takes the button's place while open; closing keeps the conversation.
+      const show = (open: boolean) => {
+        ask.hidden = !open;
+        launcher.hidden = open;
+        // On touch screens, focusing the input would throw the keyboard over the panel at once.
+        if (open) (matchMedia('(pointer: fine)').matches ? input : ask).focus();
+        else launcher.focus();
+      };
+      launcher.addEventListener('click', () => show(true));
+      ask.querySelector('.x')!.addEventListener('click', () => show(false));
+      document.addEventListener('keydown', (e) => e.key === 'Escape' && !ask.hidden && show(false));
       const earlier: { role: string; text: string }[] = [];
       const DOWN = 'The assistant is not available right now. Please message Patrick on WhatsApp or by email.';
 
@@ -268,7 +287,19 @@ const title = `${data.name} · ${data.title}`;
   .qrc p { color: var(--muted); font-size: 14px; }
   .qrc b { display: block; color: var(--ink); font-size: 16px; font-weight: 600; margin-bottom: 2px; }
 
-  .log { max-height: 320px; overflow-y: auto; }
+  .launcher { position: fixed; right: 20px; bottom: 20px; z-index: 10; display: flex; align-items: center; gap: 8px; border: 0; border-radius: 99px; padding: 14px 22px; background: var(--ink); color: var(--card); font: inherit; font-weight: 500; font-size: 15px; cursor: pointer; box-shadow: 0 10px 28px -10px rgb(15 18 21 / 0.5); }
+  .launcher svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+  .launcher:hover { background: var(--accent); color: #fff; }
+  /* The panel takes focus only so a screen reader starts there; a ring around the whole panel adds nothing. */
+  .ask:focus { outline: none; }
+  .ask { position: fixed; right: 20px; bottom: 20px; z-index: 10; width: 380px; height: min(560px, calc(100dvh - 40px)); display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 20px; box-shadow: 0 24px 64px -16px rgb(15 18 21 / 0.35); }
+  .ask[hidden], .launcher[hidden] { display: none; }
+  .ask header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .ask h2 { font-size: 18px; }
+  .ask .x { flex: none; width: 32px; height: 32px; border: 0; border-radius: 50%; background: var(--soft); color: var(--ink); font: inherit; font-size: 20px; line-height: 1; cursor: pointer; }
+  .ask .x:hover { background: var(--accent); color: #fff; }
+  .log { flex: 1; overflow-y: auto; overscroll-behavior: contain; }
+  .log:empty::before { content: 'Ask about my work, my products, or how to reach me.'; display: block; margin-top: 12px; font-size: 15px; color: var(--muted); }
   .log p { margin-top: 12px; font-size: 15px; white-space: pre-wrap; overflow-wrap: anywhere; }
   .log .you { color: var(--muted); }
   .note { font-size: 12px; color: var(--muted); margin-top: 12px; }
@@ -319,16 +350,19 @@ const title = `${data.name} · ${data.title}`;
   .quote p { font-size: 17px; line-height: 1.45; }
   .quote footer { font-size: 14px; color: var(--muted); }
   .quote footer b { color: var(--ink); font-weight: 600; display: block; }
-  .side, .stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-content: start; }
+  .stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-content: start; }
   .mini { transition: transform 0.15s; }
   .mini:hover { transform: translateY(-2px); }
   .mini b { font-weight: 600; display: block; margin-bottom: 4px; }
   .mini span { font-size: 14px; color: var(--muted); }
-  .foot { text-align: center; color: var(--muted); font-size: 13px; padding: 8px 0 28px; }
+  /* The bottom padding keeps the last line clear of the chat button. */
+  .foot { text-align: center; color: var(--muted); font-size: 13px; padding: 8px 0 88px; }
   .foot a { text-decoration: underline; }
 
   @media (max-width: 599px) {
     .job ul { margin-left: 0; }
+    .launcher { right: 16px; bottom: 16px; }
+    .ask { inset: 0; width: auto; height: 100dvh; border: 0; border-radius: 0; }
   }
   @media (min-width: 600px) {
     .s3, .s6 { grid-column: span 6; }
@@ -343,7 +377,9 @@ const title = `${data.name} · ${data.title}`;
     .s4 { grid-column: span 4; }
     .s3 { grid-column: span 3; }
     .actions { grid-template-columns: repeat(4, 1fr); }
-    .side, .stack { gap: 20px; }
+    .stack { gap: 20px; }
+    .qrc { flex-direction: column; justify-content: center; text-align: center; }
+    .qr { width: 168px; height: 168px; }
     .profile { display: flex; flex-direction: column; }
     .profile .actions { margin-top: auto; }
     .eng { grid-template-columns: 5fr 6fr; align-items: center; gap: 40px; }
