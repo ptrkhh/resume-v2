@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { load } from 'js-yaml';
 import { vcard } from '../src/lib/vcard.ts';
-import { allow, ask, parseMessages, systemPrompt, toInput } from '../src/lib/chat.ts';
+import { allow, ask, parseMessages, plain, systemPrompt, toInput } from '../src/lib/chat.ts';
 
 const data = load(readFileSync(new URL('../patrick.yaml', import.meta.url), 'utf8')) as any;
 
@@ -89,4 +89,8 @@ test('ask sends one question to Gemini and reads the answer out of the steps', a
   } finally {
     globalThis.fetch = real;
   }
+});
+
+test('plain drops Markdown bold and turns list markers into bullets', () => {
+  assert.equal(plain('**Authentyc** is his.\n* one\n- two\nA 3-5 year *plan*.'), 'Authentyc is his.\n• one\n• two\nA 3-5 year *plan*.');
 });

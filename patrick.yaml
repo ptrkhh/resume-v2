@@ -12,24 +12,21 @@ products:
     text: Small employers abroad hire Indonesian remote workers whose skills are proven by a real work test.
     link: https://authentyc.ai
     link_label: authentyc.ai
-    image: authentyc.png
-    image_alt: Authentyc landing page
+    icon: authentyc.png
   - name: Freejek
     status: Not launched yet
     live: false
     text: Ride-hailing with zero commission. A non-profit where the whole fare goes to the driver.
     link: https://freejek.org
     link_label: freejek.org
-    image: freejek.png
-    image_alt: Freejek ride booking screen
+    icon: freejek.svg
   - name: RC Dashboard
     status: Released
     live: true
     text: Start, chat with and resume Claude Code, Codex and OpenCode sessions from your phone.
     link: https://github.com/ptrkhh/rc-dashboard
     link_label: GitHub
-    image: rc-dashboard.png
-    image_alt: RC Dashboard on a desktop and a phone
+    icon: rc-dashboard.svg
 
 # Résumé-level only: no client names, no internals.
 engineering:
@@ -42,6 +39,18 @@ engineering:
     - ["$500K+", "AI projects"]
 
 more_work:
+  - name: OpenIDEA contribution
+    text: A pull request that builds the OpenIDEA IDE for Android and opens projects in Termux on the same phone.
+    link: https://github.com/l0ng-ai/openidea/pull/1253
+  - name: Axis contributions
+    text: Pull requests to the Axis Git GUI, among them Android support through a Git agent in Termux.
+    link: https://github.com/Choochmeque/Axis/pulls?q=is%3Apr+author%3Aptrkhh
+  - name: opencode-subagent
+    text: Hand subtasks from Claude Code, Codex or any agent to an OpenCode worker on a cheaper model.
+    link: https://github.com/ptrkhh/opencode-subagent
+  - name: Car tablet dock
+    text: A parametric dashboard dock for an 11-inch tablet, in OpenSCAD.
+    link: https://github.com/ptrkhh/parametric-car-tablet-dock
   - name: kiosk-browser
     text: A locked-down, single-URL browser for unattended displays, in Rust and Tauri 2.
     link: https://github.com/ptrkhh/kiosk-browser
@@ -51,18 +60,6 @@ more_work:
   - name: opencode-gemini-web
     text: Use a signed-in Gemini web account's models from OpenCode through a local adapter.
     link: https://github.com/ptrkhh/opencode-gemini-web
-  - name: opencode-subagent
-    text: Hand subtasks from Claude Code, Codex or any agent to an OpenCode worker on a cheaper model.
-    link: https://github.com/ptrkhh/opencode-subagent
-  - name: OpenIDEA contribution
-    text: A pull request that builds the OpenIDEA IDE for Android and opens projects in Termux on the same phone.
-    link: https://github.com/l0ng-ai/openidea/pull/1253
-  - name: Axis contributions
-    text: Pull requests to the Axis Git GUI, among them Android support through a Git agent in Termux.
-    link: https://github.com/Choochmeque/Axis/pulls?q=is%3Apr+author%3Aptrkhh
-  - name: Car tablet dock
-    text: A parametric dashboard dock for an 11-inch tablet, in OpenSCAD.
-    link: https://github.com/ptrkhh/parametric-car-tablet-dock
   - name: XCover 7 charger
     text: A 3D-printable desktop charger for the Galaxy XCover 7 battery.
     link: https://github.com/ptrkhh/xc7kodok
@@ -107,7 +104,7 @@ experience:
       - "Lead an 8-person AI R&D team across two time zones, owning architecture, delivery, and client engagement"
       - "Design and own a routing layer serving 3,500+ stores, deployed on GCP with Docker and Kubernetes"
 
-  - company: Redigan
+  - company: Redigan (now Redikru)
     location: Jakarta, Indonesia
     position: Co-Founder & Backend Engineer
     year_from: 12 / 2021
@@ -133,7 +130,7 @@ experience:
 
   - company: Predictnow.ai
     location: Ontario, Canada (Remote)
-    position: Machine Learning Engineer
+    position: Machine Learning Engineer (part-time)
     year_from: 09 / 2020
     year_to: 12 / 2020
     description: Turned an ML prototype into a production prediction service
@@ -402,4 +399,4 @@ personal_data:
     - "Automotive expertise: Can identify car models by dashboard design"
     - "Cross-cultural communication: Fluent in 3 languages"
     - "Rapid prototyping: From concept to MVP in record time"
-    - "Author of 'The Promptnicles', a daily LinkedIn series on AI, prompting, and engineering life (4K+ followers)"
+    - "Author of 'The Promptnicles', a LinkedIn series on AI, prompting, and engineering life (4K+ followers)"

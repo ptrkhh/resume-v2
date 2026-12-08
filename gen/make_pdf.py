@@ -1,4 +1,4 @@
-"""Writes public/resume.pdf from patrick.yaml. Run it with `npm run pdf` after
+"""Writes public/Patrick-Hermawan-Resume.pdf from patrick.yaml. Run it with `npm run pdf` after
 editing the profile, then commit the new PDF.
 
 shortcut: this runs by hand and needs Python with WeasyPrint, so the PDF can lag
@@ -368,6 +368,6 @@ if __name__ == "__main__":
     import yaml
     with open(ROOT.parent / "patrick.yaml") as f:
         data = yaml.safe_load(f)
-    out = ROOT.parent / "public" / "resume.pdf"
+    out = ROOT.parent / "public" / "Patrick-Hermawan-Resume.pdf"
     out.write_bytes(generate_resume_pdf(data).getvalue())
     print("wrote", out)

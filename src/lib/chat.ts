@@ -119,5 +119,8 @@ export async function ask(key: string, system: string, messages: Msg[]): Promise
     .join('')
     .trim();
   if (!text) throw new Error('Gemini returned no text');
-  return text;
+  return plain(text);
 }
+
+// The model sometimes writes Markdown despite the rules, and the page shows answers as plain text.
+export const plain = (s: string) => s.replace(/\*\*(.+?)\*\*/g, '$1').replace(/^[ \t]*[*-][ \t]+/gm, '• ');
