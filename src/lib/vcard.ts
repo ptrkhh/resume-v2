@@ -1,6 +1,6 @@
 // Backslash, comma, semicolon and newline must be escaped in vCard text values (RFC 2426).
 const esc = (s: string) =>
-  s.replace(/\\/g, '\\\\').replace(/,/g, '\\,').replace(/;/g, '\;').replace(/\n/g, '\\n');
+  s.replace(/\\/g, '\\\\').replace(/,/g, '\\,').replace(/;/g, '\\;').replace(/\n/g, '\\n');
 
 // Kept short on purpose: the same text goes into the QR code, and fewer fields scan more easily.
 export function vcard(d: any, url: string): string {

@@ -19,7 +19,7 @@ test('vcard holds the name, phone, address and site', () => {
 
 test('vcard escapes separators in text values', () => {
   const odd = { ...data, title: 'Lead; AI, ML' };
-  assert.ok(vcard(odd, 'x').includes('TITLE:Lead\; AI\\, ML'));
+  assert.ok(vcard(odd, 'x').includes('TITLE:Lead\\; AI\\, ML'));
 });
 
 test('parseMessages accepts what the page sends and nothing bigger', () => {
