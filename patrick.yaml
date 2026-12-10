@@ -9,12 +9,13 @@ open_to:
 
 products_intro: Built in my evenings and weekends, alongside my day job.
 outside_work: "Hands-on car projects: a classic Mercedes W124, an EV conversion, a lithium car battery. Also CAD and 3D printing, small PC builds, gadget tinkering and racing games."
-# Shown as cards on the page, in this order. `icon` is a file name in public/icons.
+# Shown as cards on the page, in this order. `icon` is a file name in public/icons; `why` is optional.
 products:
   - name: Authentyc
     status: Early access open
     live: true
     text: "Hire remote workers on proof, not CVs: each passes a real work test first. Starting with Indonesia."
+    why: I was the remote hire in 2020, for a Canadian company. Now I hire for my team across two time zones.
     link: https://authentyc.ai
     link_label: authentyc.ai
     icon: authentyc.png
@@ -22,6 +23,7 @@ products:
     status: Not launched yet
     live: false
     text: Ride-hailing with zero commission. A non-profit where the whole fare goes to the driver.
+    why: Today's apps take too big a cut from drivers. Wikipedia made knowledge free; connecting people should be free too.
     link: https://freejek.org
     link_label: freejek.org
     icon: freejek.svg
@@ -29,6 +31,7 @@ products:
     status: Released
     live: true
     text: Start, chat with and resume Claude Code, Codex and OpenCode sessions from your phone.
+    why: I use coding agents in my daily work.
     link: https://github.com/ptrkhh/rc-dashboard
     link_label: GitHub
     icon: rc-dashboard.svg

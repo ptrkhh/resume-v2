@@ -50,6 +50,7 @@ test('the chat is told about work and products, and not about anything private',
   assert.ok(prompt.includes('Authentyc'));
   assert.ok(prompt.includes('Kata.ai'));
   assert.ok(prompt.includes('engineer or a lead'));
+  assert.ok(prompt.includes('Wikipedia'));
   assert.ok(!prompt.includes('1995'));
   assert.ok(!prompt.includes('B 1234 XYZ'));
   assert.ok(prompt.includes('W124'));

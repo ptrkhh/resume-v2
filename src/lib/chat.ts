@@ -59,7 +59,7 @@ export function systemPrompt(d: any): string {
     skills: d.skill,
     open_to: d.open_to,
     how_his_products_fit_his_job: d.products_intro,
-    patricks_own_products: d.products.map(({ name, status, text, link }: any) => ({ name, status, text, link })),
+    patricks_own_products: d.products.map(({ name, status, text, why, link }: any) => ({ name, status, text, why, link })),
     engineering_highlight: d.engineering,
     other_projects: d.more_work,
     outside_work: d.outside_work,

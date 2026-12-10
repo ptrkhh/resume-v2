@@ -98,6 +98,7 @@ const title = `${data.name} · ${data.title}`;
             </div>
             <h3>{p.name}</h3>
             <p>{p.text}</p>
+            {p.why && <p class="why">{p.why}</p>}
             <a href={p.link}>{p.link_label} →</a>
           </article>
         ))
@@ -344,6 +345,7 @@ const title = `${data.name} · ${data.title}`;
   .prod .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
   .prod img { display: block; border-radius: 12px; }
   .prod p { color: var(--muted); font-size: 15px; }
+  .prod .why { font-size: 13px; }
   .prod a { margin-top: auto; padding-top: 8px; font-weight: 500; font-size: 15px; }
   .prod a:hover, .foot a:hover { color: var(--accent); }
   .pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: 99px; background: var(--soft); }
