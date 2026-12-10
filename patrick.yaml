@@ -3,8 +3,12 @@ title: AI/ML Engineering Lead
 summary: AI/ML engineering leader with 7+ years across machine learning, backend, and cloud, currently leading an 8-person team across architecture, delivery, and client engagement. Ships a sub-second speech-to-speech avatar using a live LLM, RAG, and lip-synced video; earlier work includes production ML services for a 700M+ conversation platform and Java/Go backend platforms.
 tagline: I lead an eight-person AI team and build products of my own. Seven years across machine learning, backend and cloud.
 photo: https://avatars.githubusercontent.com/u/46017850?s=160&v=4
+open_to:
+  roles: AI roles, as an engineer or a lead
+  details: Remote or moving abroad. Not actively looking, but always open to a good opportunity.
 
-# Shown as cards on the page, in this order. `image` is a file name in src/assets.
+products_intro: Built in my evenings and weekends, alongside my day job.
+# Shown as cards on the page, in this order. `icon` is a file name in public/icons.
 products:
   - name: Authentyc
     status: Early access open
