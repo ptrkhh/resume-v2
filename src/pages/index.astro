@@ -58,6 +58,11 @@ const title = `${data.name} · ${data.title}`;
           </div>
         </div>
         <p class="bio">{data.tagline}</p>
+        <!-- Plain text, not links: someone at a computer reads the number off the screen or copies it. -->
+        <dl class="reach">
+          <div><dt>Phone & WhatsApp</dt><dd>{me.phone_number.replace('-', ' ')}</dd></div>
+          <div><dt>Email</dt><dd>{me.email}</dd></div>
+        </dl>
         <div class="actions">
           <a class="btn primary" href="/contact.vcf">Save contact</a>
           <a class="btn" href={wa}>WhatsApp</a>
@@ -284,6 +289,9 @@ const title = `${data.name} · ${data.title}`;
   .avatar { flex: none; border-radius: 50%; background: var(--soft); object-fit: cover; }
   .who p { color: var(--muted); margin-top: 4px; }
   .bio { margin: 18px 0 20px; font-size: 17px; max-width: 32em; }
+  .reach { display: flex; flex-wrap: wrap; gap: 10px 36px; margin: -4px 0 20px; }
+  .reach dt { font-size: 13px; color: var(--muted); }
+  .reach dd { font-size: 18px; font-weight: 500; letter-spacing: -0.01em; user-select: all; }
   .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .btn { text-align: center; padding: 13px 16px; border-radius: 99px; background: var(--soft); font-weight: 500; font-size: 15px; }
   .btn.primary { background: var(--ink); color: var(--card); }
