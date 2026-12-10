@@ -15,7 +15,7 @@ products:
     status: Early access open
     live: true
     text: "Hire remote workers on proof, not CVs: each passes a real work test first. Starting with Indonesia."
-    why: I was the remote hire in 2020, for a Canadian company. Now I hire for my team across two time zones.
+    why: AI changed how software gets built; puzzle tests didn't. In LeetVibeCode, developers compete using any AI, and employers see the results.
     link: https://authentyc.ai
     link_label: authentyc.ai
     icon: authentyc.png
@@ -31,7 +31,7 @@ products:
     status: Released
     live: true
     text: Start, chat with and resume Claude Code, Codex and OpenCode sessions from your phone.
-    why: I use coding agents in my daily work.
+    why: "A step toward my real goal: developing on Android, touch first, with no laptop. I've also brought OpenIDEA and Axis to Android."
     link: https://github.com/ptrkhh/rc-dashboard
     link_label: GitHub
     icon: rc-dashboard.svg
