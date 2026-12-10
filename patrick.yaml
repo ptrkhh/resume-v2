@@ -14,7 +14,7 @@ products:
   - name: Authentyc
     status: Early access open
     live: true
-    text: Small employers abroad hire Indonesian remote workers whose skills are proven by a real work test.
+    text: "Hire remote workers on proof, not CVs: each passes a real work test first. Starting with Indonesia."
     link: https://authentyc.ai
     link_label: authentyc.ai
     icon: authentyc.png
