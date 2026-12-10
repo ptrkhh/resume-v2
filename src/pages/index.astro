@@ -149,6 +149,8 @@ const title = `${data.name} · ${data.title}`;
             <p><b>{e.degree}</b>{e.institute}, {e.location} · {years(e.year_from, e.year_to)}</p>
           ))
         }
+        <h3>Outside work</h3>
+        <p>{data.outside_work}</p>
       </section>
       {
         quotes.map((q) => (

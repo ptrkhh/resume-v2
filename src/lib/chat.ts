@@ -62,6 +62,7 @@ export function systemPrompt(d: any): string {
     patricks_own_products: d.products.map(({ name, status, text, link }: any) => ({ name, status, text, link })),
     engineering_highlight: d.engineering,
     other_projects: d.more_work,
+    outside_work: d.outside_work,
     interests: d.personal_data.interests_hobbies,
     also: d.personal_data.unique_skills,
     recommendations: d.recommendations,

@@ -8,6 +8,7 @@ open_to:
   details: Remote or moving abroad. Not actively looking, but always open to a good opportunity.
 
 products_intro: Built in my evenings and weekends, alongside my day job.
+outside_work: "Hands-on car projects: a classic Mercedes W124, an EV conversion, a lithium car battery. Also CAD and 3D printing, small PC builds, gadget tinkering and racing games."
 # Shown as cards on the page, in this order. `icon` is a file name in public/icons.
 products:
   - name: Authentyc
