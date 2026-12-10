@@ -15,7 +15,7 @@ products:
     status: Early access open
     live: true
     text: "Hire remote workers on proof, not CVs: each passes a real work test first. Starting with Indonesia."
-    why: AI changed how software gets built; puzzle tests didn't. In LeetVibeCode, developers compete using any AI, and employers see the results.
+    why: "Puzzle tests are from before AI. In LeetVibeCode, AI-native developers compete worldwide; Authentyc helps them get hired on the results."
     link: https://authentyc.ai
     link_label: authentyc.ai
     icon: authentyc.png
@@ -30,8 +30,8 @@ products:
   - name: RC Dashboard
     status: Released
     live: true
-    text: Start, chat with and resume Claude Code, Codex and OpenCode sessions from your phone.
-    why: "A step toward my real goal: developing on Android, touch first, with no laptop. I've also brought OpenIDEA and Axis to Android."
+    text: "A touch-first interface for Claude Code, Codex and OpenCode: start, chat with and resume sessions from your phone."
+    why: "I've also brought OpenIDEA and Axis to Android. The goal: Android on par with Windows and macOS for development."
     link: https://github.com/ptrkhh/rc-dashboard
     link_label: GitHub
     icon: rc-dashboard.svg
