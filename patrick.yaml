@@ -112,7 +112,7 @@ experience:
       - "Lead an 8-person AI R&D team across two time zones, owning architecture, delivery, and client engagement"
       - "Design and own a routing layer serving 3,500+ stores, deployed on GCP with Docker and Kubernetes"
 
-  - company: Redigan (now Redikru)
+  - company: Redigan
     location: Jakarta, Indonesia
     position: Co-Founder & Backend Engineer
     year_from: 12 / 2021
